@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presupuesto Siluetas | Juli Fornes Tech</title>
+<style>
+    /* VARIABLES DE MARCA - Aquí están tus colores */
+    :root {
+        --color-verde: #8ec6c5;
+        --color-violeta: #8566aa;
+        --color-azul: #6983aa;
+        --color-fondo: #f4f4f4;
+        --color-texto: #333;
+    }
+
+    /* Estilo General con tu Fondo de Marca */
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: var(--color-fondo);
+        color: var(--color-texto);
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+
+    /* Contenedor Minimalista */
+    .calc-container {
+        max-width: 360px;
+        width: 100%;
+        padding: 30px;
+        background-color: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05); /* Sombra suave para darle volumen */
+        text-align: center;
+        border-left: 5px solid var(--color-azul); /* Detalle de color de marca */
+    }
+
+    /* Títulos */
+    h2 {
+        font-weight: 300;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        font-size: 1.1rem;
+        margin-top: 0;
+        color: var(--color-azul);
+    }
+
+    /* Grupos de Input */
+    .input-group {
+        margin-top: 20px;
+        text-align: left;
+    }
+
+    /* Etiquetas (Usamos el Azul de marca) */
+    label {
+        font-size: 11px;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: var(--color-azul);
+        display: block;
+        margin-bottom: 5px;
+    }
+
+    /* Inputs y Select (Usamos tu Fondo de marca) */
+    input, select {
+        width: 100%;
+        padding: 12px 15px;
+        border: 1px solid #e1e1e1;
+        background-color: #fafafa;
+        font-size: 16px;
+        border-radius: 6px;
+        color: var(--color-texto);
+        box-sizing: border-box;
+        transition: 0.2s;
+    }
+
+    /* Efecto al hacer clic */
+    input:focus, select:focus {
+        outline: none;
+        border-color: var(--color-verde);
+        box-shadow: 0 0 5px rgba(142, 198, 197, 0.3);
+    }
+
+    /* Resultado (El fondo es tu Gris Claro #f4f4f4) */
+    #resultado {
+        margin-top: 30px;
+        font-size: 24px;
+        font-weight: bold;
+        background-color: var(--color-fondo);
+        padding: 15px;
+        border-radius: 8px;
+        color: var(--color-texto);
+        border: 1px solid #eee;
+    }
+
+    /* Mensaje de Promo (Usamos tu Violeta #8566aa) */
+    .promo-msg {
+        color: var(--color-violeta);
+        font-size: 14px;
+        font-weight: bold;
+        margin-top: 10px;
+        letter-spacing: 0.5px;
+    }
+
+    /* Botón de WhatsApp (Fondo Violeta, Texto Blanco) */
+    .btn-wpp {
+        display: block;
+        margin-top: 25px;
+        padding: 15px;
+        background-color: var(--color-violeta);
+        color: #ffffff;
+        text-decoration: none;
+        text-transform: uppercase;
+        font-size: 12px;
+        font-weight: bold;
+        letter-spacing: 1.5px;
+        border-radius: 30px; /* Bordes redondeados modernos */
+        transition: 0.3s;
+        box-shadow: 0 4px 10px rgba(133, 102, 170, 0.2);
+    }
+
+    /* Efecto al pasar el mouse por el botón */
+    .btn-wpp:hover {
+        background-color: #6e548e; /* Violeta un poco más oscuro */
+        transform: translateY(-2px);
+    }
+</style>
+</head>
+<body>
+
+<div class="calc-container">
+    <h2>Tu Silueta</h2>
+    
+    <div class="input-group">
+        <label>Ancho (cm)</label>
+        <input type="number" id="ancho" value="30" oninput="calcular()" min="10" max="120">
+    </div>
+    
+    <div class="input-group">
+        <label>Alto (cm)</label>
+        <input type="number" id="alto" value="40" oninput="calcular()" min="10" max="120">
+    </div>
+    
+    <div class="input-group">
+        <label>Cantidad</label>
+        <select id="cantidad" onchange="calcular()">
+            <option value="1">1 Unidad</option>
+            <option value="2">Pack x2 (¡20% OFF!)</option>
+        </select>
+    </div>
+
+    <div id="resultado">Total: $15.000</div>
+    <div id="promo-info"></div>
+    
+    <a id="link-wpp" class="btn-wpp" href="https://wa.me/TUNUMERO?text=Hola%21%20Quiero%20presupuestar%20mi%20silueta." target="_blank">
+        Encargar por WhatsApp
+    </a>
+</div>
+
+<script>
+function calcular() {
+    const anchoInput = document.getElementById('ancho');
+    const altoInput = document.getElementById('alto');
+    const cantidadSelect = document.getElementById('cantidad');
+    const resultadoDiv = document.getElementById('resultado');
+    const promoDiv = document.getElementById('promo-info');
+    const linkWpp = document.getElementById('link-wpp');
+
+    // Validación básica de límites (Ingeniería style)
+    if (anchoInput.value < 10) anchoInput.value = 10;
+    if (altoInput.value < 10) altoInput.value = 10;
+    if (anchoInput.value > 120) anchoInput.value = 120;
+    if (altoInput.value > 120) altoInput.value = 120;
+
+    const ancho = parseFloat(anchoInput.value) || 0;
+    const alto = parseFloat(altoInput.value) || 0;
+    const cantidad = parseInt(cantidadSelect.value);
+    
+    // --- MISMAS FÓRMULAS DE PRECIOS ANTERIORES ---
+    const factorPrecio = 12.5; 
+    let precioUnitario = (ancho * alto) * factorPrecio / 100;
+    precioUnitario = Math.ceil(precioUnitario / 100) * 100;
+
+    let total;
+    let mensaje = "";
+
+    if (cantidad === 2) {
+        total = (precioUnitario * 2) * 0.8; // 20% OFF
+        let ahorro = (precioUnitario * 2) - total;
+        mensaje = `<div class="promo-msg">¡Estás ahorrando $${ahorro.toLocaleString('es-AR')}!</div>`;
+    } else {
+        total = precioUnitario;
+    }
+
+    // Actualizar Interfaz
+    resultadoDiv.innerText = `Total: $${total.toLocaleString('es-AR')}`;
+    promoDiv.innerHTML = mensaje;
+
+    // Actualizar mensaje de WhatsApp automáticamente
+    const msg = `Hola%21%20Quiero%20encargar%20un%20cuadro%20de%20${ancho}x${alto}cm%20%28Cantidad%3A%20${cantidad}%29.%20El%20precio%20estimado%20es%20de%20$${total.toLocaleString('es-AR')}.`;
+    linkWpp.href = `https://wa.me/TUNUMERO?text=${msg}`;
+}
+
+// Iniciar cálculo al cargar
+window.onload = calcular;
+</script>
+
+</body>
+</html>
